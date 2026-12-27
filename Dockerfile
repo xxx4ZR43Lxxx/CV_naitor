@@ -20,6 +20,7 @@ RUN groupadd --system app \
 WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY LICENSE ./LICENSE
+COPY manage.py ./manage.py
 COPY config ./config
 COPY apps ./apps
 COPY templates ./templates

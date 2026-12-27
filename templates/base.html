@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="same-origin">
+    <title>{% block title %}Cazaempleo{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="container" aria-label="Navegación principal">
+        <a class="brand" href="{% url 'home' %}">Cazaempleo</a>
+        <a class="nav-link" href="{% url 'admin:index' %}">Administración</a>
+      </nav>
+    </header>
+    <main class="container">
+      {% if messages %}
+        <section class="messages" aria-live="polite">
+          {% for message in messages %}
+            <p class="notice {{ message.tags }}">{{ message }}</p>
+          {% endfor %}
+        </section>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="container footer">
+      <p>Todo corre localmente. Tú revisas y apruebas cada paso.</p>
+    </footer>
+  </body>
+</html>

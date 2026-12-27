@@ -1,0 +1,30 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Personal documents and generated data
+/media/
+/data/
+/staticfiles/
+*.sqlite3
+*.sqlite3-*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+coverage.xml
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio · Cazaempleo{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <p class="eyebrow">Tu búsqueda, con estrategia</p>
+    <h1>Encuentra oportunidades que sí encajan.</h1>
+    <p class="lede">Una herramienta local para organizar vacantes y preparar cada postulación con evidencia de tu perfil.</p>
+    <div class="actions">
+      <form method="post" action="{% url 'enqueue_demo_task' %}">
+        {% csrf_token %}
+        <button type="submit">Ejecutar tarea de prueba</button>
+      </form>
+      <a class="button secondary" href="{% url 'admin:index' %}">Abrir administración</a>
+    </div>
+  </section>
+
+  <section class="section-heading">
+    <div>
+      <p class="eyebrow">Fase 0</p>
+      <h2>Base local lista para crecer</h2>
+    </div>
+    <span class="status-pill">IA apagada por defecto</span>
+  </section>
+
+  <section class="grid" aria-label="Estado de la instalación">
+    <article class="card">
+      <span class="card-index">01</span>
+      <h3>Tu perfil</h3>
+      <p>El perfil se podrá configurar por persona; la instalación no presupone profesión ni nivel.</p>
+    </article>
+    <article class="card">
+      <span class="card-index">02</span>
+      <h3>Fuentes acordadas</h3>
+      <p>Greenhouse, Lever y Ashby por tablero de empresa; Hacker News para publicaciones generales.</p>
+    </article>
+    <article class="card">
+      <span class="card-index">03</span>
+      <h3>Decisión humana</h3>
+      <p>La aplicación prepara y organiza. No envía postulaciones ni opera cuentas sociales.</p>
+    </article>
+  </section>
+
+  <section class="runs">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Cola de PostgreSQL</p>
+        <h2>Actividad del worker</h2>
+      </div>
+    </div>
+    {% if runs %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tarea</th><th>Estado</th><th>Creada</th><th>Resultado</th></tr>
+          </thead>
+          <tbody>
+            {% for run in runs %}
+              <tr>
+                <td>#{{ run.pk }}</td>
+                <td><span class="run-status {{ run.status }}">{{ run.get_status_display }}</span></td>
+                <td>{{ run.created_at|date:"d M Y, H:i" }}</td>
+                <td>{{ run.message|default:"Esperando al worker…" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Actualiza la página para ver el estado más reciente.</p>
+    {% else %}
+      <p class="empty-state">Aún no hay tareas. Ejecuta la tarea de prueba para comprobar el flujo web → PostgreSQL → worker.</p>
+    {% endif %}
+  </section>
+{% endblock %}

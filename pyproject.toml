@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cazaempleo"
+version = "0.1.0"
+description = "Asistente local para buscar empleo con estrategia"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+license = { file = "LICENSE" }
+dependencies = [
+  "Django>=5.2,<5.3",
+  "django-q2>=1.8,<2",
+  "feedparser>=6.0,<7",
+  "google-genai>=1.0,<2",
+  "gunicorn>=23,<24",
+  "httpx>=0.28,<1",
+  "psycopg[binary]>=3.2,<4",
+  "pydantic>=2.10,<3",
+  "pypdf>=5,<7",
+  "python-docx>=1.1,<2",
+  "weasyprint>=65,<70",
+  "whitenoise>=6.9,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9",
+  "pytest-django>=4.9,<5",
+  "ruff>=0.11,<1",
+]
+
+[tool.setuptools.packages.find]
+include = ["apps*", "config*", "llm*"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py", "*_test.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
